@@ -11,22 +11,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window?.rootViewController = CAPBridgeViewController()
         window?.makeKeyAndVisible()
 
-        // A scene-based app gets launch URLs and activities here, not in the AppDelegate.
-        self.scene(scene, openURLContexts: connectionOptions.urlContexts)
-        if let userActivity = connectionOptions.userActivities.first {
-            self.scene(scene, continue: userActivity)
-        }
+        SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-        for context in URLContexts {
-            // Keep this call so the App API can track app URL opens.
-            _ = ApplicationDelegateProxy.shared.application(UIApplication.shared, open: context.url)
-        }
+        SceneDelegateProxy.shared.scene(scene, openURLContexts: URLContexts)
     }
 
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
-        // Keep this call so the App API can track Universal Links.
-        _ = ApplicationDelegateProxy.shared.application(UIApplication.shared, continue: userActivity) { _ in }
+        SceneDelegateProxy.shared.scene(scene, continue: userActivity)
     }
 }
