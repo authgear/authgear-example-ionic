@@ -12,8 +12,8 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@authgear/capacitor": "^5.1.0",
-    "@authgear/web": "^5.1.0",
+    "@authgear/capacitor": "^7.2.0",
+    "@authgear/web": "^7.2.0",
     "@capacitor/android": "^7.6.8",
     "@capacitor/app": "7.1.2",
     "@capacitor/core": "7.6.8",
