@@ -199,7 +199,7 @@ function AuthenticationScreen() {
 
       openUserSettings();
     },
-    [logout]
+    [openUserSettings]
   );
 
   return (
